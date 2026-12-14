@@ -1,0 +1,25 @@
+name: Daily forecast
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 6:00 pm Indian time, every day
+  workflow_dispatch:         # adds a "Run workflow" button for testing
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas scikit-learn requests matplotlib
+      - run: python live_forecast.py --lat 28.61 --lon 77.21
+      - run: python dashboard.py
+      - run: cp dashboard.html index.html
+      - run: |
+          git config user.name "forecast-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html live_forecast.csv last_download.csv
+          git commit -m "Update forecast" || echo "No changes"
+          git push
