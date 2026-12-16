@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather and Load Forecast</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  button { padding: 8px 16px; margin-right: 8px; }
+  iframe { width: 100%; height: 85vh; border: 0; margin-top: 12px; }
+</style>
+
+<h2>Weather and Load Forecast</h2>
+<button onclick="view.src='index.html'">Weather and solar</button>
+<button onclick="view.src=LOAD_SITE">Load</button>
+<iframe id="view" src="index.html"></iframe>
+
+<script>
+  const LOAD_SITE = 'https://github.com/SOWMIYA-S115/Gridflex';
+</script>
