@@ -1,10 +1,13 @@
-name: Daily forecast
+name: Forecast refresh
 on:
   schedule:
-    - cron: "30 12 * * *"   # 6:00 pm Indian time, every day
-  workflow_dispatch:         # adds a "Run workflow" button for testing
+    - cron: "10 */3 * * *"      # every 3 hours (UTC), e.g. 05:40, 08:40, 11:40 ... Indian time
+  workflow_dispatch:             # adds a "Run workflow" button for testing
 permissions:
   contents: write
+concurrency:
+  group: forecast
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -13,13 +16,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pandas scikit-learn requests matplotlib
+      - run: pip install numpy pandas scikit-learn requests
+      # CHANGE these two numbers to your real site. They must match the ones you trained with.
       - run: python live_forecast.py --lat 28.61 --lon 77.21
       - run: python dashboard.py
       - run: cp dashboard.html index.html
       - run: |
           git config user.name "forecast-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add index.html live_forecast.csv
+          git add index.html live_forecast.csv live_forecast_30min.csv live_meta.json last_download.csv
           git commit -m "Update forecast" || echo "No changes"
+          git pull --rebase
           git push
