@@ -1,0 +1,11 @@
+{
+ "issued_at_IST": "2026-12-16 14:37",
+ "first_step": "2026-12-16 14:45",
+ "last_step": "2026-12-17 14:30",
+ "step_minutes": 15,
+ "steps": 96,
+ "source": "ECMWF IFS forecast (new download)",
+ "download_problem": null,
+ "wind_height_m": 50,
+ "model_trained_through": "2026-11-30"
+}
