@@ -1,7 +1,7 @@
 {
- "issued_at_IST": "2026-12-17 21:13",
- "first_step": "2026-12-17 21:15",
- "last_step": "2026-12-18 21:00",
+ "issued_at_IST": "2026-12-18 00:18",
+ "first_step": "2026-12-18 00:30",
+ "last_step": "2026-12-19 00:15",
  "step_minutes": 15,
  "steps": 96,
  "source": "ECMWF IFS forecast (new download)",
