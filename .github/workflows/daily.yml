@@ -1,8 +1,7 @@
 name: Forecast refresh
 on:
   schedule:
-    - cron: "10 */3 * * *"      # every 3 hours (UTC), 10 minutes past the hour
-    - cron: "40 0 * * 1"        # Mondays 00:40 UTC: refresh the history and retest
+    - cron: "10 */3 * * *"      # every 3 hours (UTC), e.g. 05:40, 08:40, 11:40 ... Indian time
   workflow_dispatch:             # adds a "Run workflow" button for testing
 permissions:
   contents: write
@@ -17,23 +16,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pandas scikit-learn requests matplotlib
-
-      # Weekly: re-download history (site: Coimbatore area) and re-run the honest backtest.
-      - name: Refresh history and backtest
-        if: github.event.schedule == '40 0 * * 1'
-        run: python weather_forecast.py build --lat 11.29 --lon 76.94 && python weather_forecast.py backtest
-
-      # Every run: next 24 h. dataset.csv and meta.json must be committed once (run `build` locally).
-      - run: python weather_forecast.py live --lat 11.29 --lon 76.94
-
+      - run: pip install numpy pandas scikit-learn requests
+      # CHANGE these two numbers to your real site. They must match the ones you trained with.
+      - run: python live_forecast.py --lat 28.61 --lon 77.21
       - run: python dashboard.py
       - run: cp dashboard.html index.html
       - run: |
           git config user.name "forecast-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add index.html live_forecast.csv live_forecast_30min.csv live_meta.json
-          git add -A dataset.csv meta.json forecast_ghi.csv forecast_wind.csv validation_*.csv validation_*.png archive 2>/dev/null || true
+          git add index.html live_forecast.csv live_forecast_30min.csv live_meta.json last_download.csv
           git commit -m "Update forecast" || echo "No changes"
           git pull --rebase
           git push
