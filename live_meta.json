@@ -1,7 +1,7 @@
 {
- "issued_at_IST": "2027-01-02 03:10",
- "first_step": "2027-01-02 03:15",
- "last_step": "2027-01-03 03:00",
+ "issued_at_IST": "2027-01-02 06:28",
+ "first_step": "2027-01-02 06:30",
+ "last_step": "2027-01-03 06:15",
  "step_minutes": 15,
  "steps": 96,
  "source": "ECMWF IFS forecast (new download)",
